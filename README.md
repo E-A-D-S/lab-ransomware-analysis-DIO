@@ -5,7 +5,7 @@ Projeto de estudo que fiz no curso de segurança da **DIO**. A proposta foi ente
 > ### ⚠️ Aviso importante
 > Todo o conteúdo deste repositório é **educacional** e foi executado em **ambiente isolado e controlado**, sobre arquivos de teste criados só pra isso.
 > - Não existe payload real, servidor de comando (C2), alvo externo, nem qualquer link que infecte alguém.
-> - As credenciais nos exemplos são **placeholders**. Nunca coloque e-mail ou senha reais em código, muito menos em repositório público.
+> - O e-mail e a senha que aparecem nos exemplos são **fictícios**, inventados só pra ilustrar a atividade. Nunca houve conta nem senha real por trás disso, então nada foi exposto em momento algum. Credencial de verdade jamais deve entrar em código, ainda mais público.
 > - Rodar código desse tipo fora de um laboratório isolado é irresponsável e pode ser crime. Não faça isso.
 
 ## Objetivo do estudo
@@ -219,7 +219,7 @@ listener.join()
 
 **Como funciona:** a mesma captura da Parte 3, só que agora o conteúdo do `log` é enviado por e-mail a cada 60 segundos, via SMTP do Gmail, e o registro é limpo depois de cada envio. É esse envio para fora (a exfiltração) que caracteriza a parte mais perigosa de um keylogger real.
 
-> As credenciais acima são **placeholders**. No exercício em si eu usei uma conta de teste isolada, mas mantê-las no repositório é má prática, então troquei tudo por marcadores.
+> **Sobre as credenciais:** o e-mail e a senha aqui são **valores fictícios**, criados só pra ilustrar como o envio funcionaria. Não existe conta real nem senha real por trás disso, nada foi exposto em nenhum momento. Estão como placeholder de propósito, justamente porque credencial de verdade nunca deve ir parar em código, muito menos num repositório público. Segurança começa por esse cuidado.
 
 ![Funcionamento por e-mail](IMAGES/04-keylogger-email.png)
 
