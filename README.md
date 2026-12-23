@@ -2,11 +2,13 @@
 
 Projeto de estudo que fiz no curso de segurança da **DIO**. A proposta foi entender, na prática e em ambiente controlado, como duas ameaças clássicas funcionam por dentro: **ransomware** (sequestro de dados por criptografia) e **keylogger** (captura do que é digitado). O objetivo aqui não é atacar nada. É aprender como esses ataques agem justamente pra saber detectar, mitigar e defender.
 
-> ### ⚠️ Aviso importante
+> ### Aviso importante
 > Todo o conteúdo deste repositório é **educacional** e foi executado em **ambiente isolado e controlado**, sobre arquivos de teste criados só pra isso.
 > - Não existe payload real, servidor de comando (C2), alvo externo, nem qualquer link que infecte alguém.
-> - O e-mail e a senha que aparecem nos exemplos são **fictícios**, inventados só pra ilustrar a atividade. Nunca houve conta nem senha real por trás disso, então nada foi exposto em momento algum. Credencial de verdade jamais deve entrar em código, ainda mais público.
+> - Os exemplos usam dados fictícios, só para ilustrar a atividade. Credencial de verdade jamais deve entrar em código, ainda mais público.
 > - Rodar código desse tipo fora de um laboratório isolado é irresponsável e pode ser crime. Não faça isso.
+
+![Simulação de criptografia executada no Colab](IMAGES/01-criptografia.png)
 
 ## Objetivo do estudo
 
@@ -17,6 +19,20 @@ Reproduzir e documentar, passo a passo, os exemplos apresentados no curso, pra f
 - Linguagem: **Python 3**
 - Bibliotecas: `cryptography` (Fernet) e `pynput`
 - Execução: máquina isolada, sobre uma pasta `test_files/` com arquivos descartáveis criados só pro teste
+
+---
+
+## Como rodar
+
+Faça isso só em máquina ou ambiente isolado. Salve os códigos das partes 1 e 2 como `ransomware.py` e `descriptografar.py` em uma pasta nova, com um subdiretório `test_files/` contendo apenas arquivos descartáveis.
+
+```console
+$ pip install cryptography
+$ python3 ransomware.py
+Simulacao executada! Arquivos criptografados.
+$ python3 descriptografar.py
+Arquivos restaurados com sucesso
+```
 
 ---
 
@@ -72,7 +88,7 @@ if __name__ == "__main__":
 
 **Como funciona:** primeiro eu gero uma chave de criptografia segura e salvo num arquivo pra usar depois. A função `encontrar_arquivos` varre a pasta de testes e junta tudo que vai ser cifrado, deixando de fora o próprio script e a chave pra não quebrar o processo. Cada arquivo é lido, criptografado com a chave (Fernet, que é simétrico) e reescrito já cifrado. No fim, uma mensagem de resgate educativa é criada, imitando o comportamento de um ransomware de verdade.
 
-![Execução da criptografia](IMAGES/01-criptografia.png)
+A execução termina com `Simulacao executada! Arquivos criptografados.`
 
 ---
 
@@ -219,7 +235,7 @@ listener.join()
 
 **Como funciona:** a mesma captura da Parte 3, só que agora o conteúdo do `log` é enviado por e-mail a cada 60 segundos, via SMTP do Gmail, e o registro é limpo depois de cada envio. É esse envio para fora (a exfiltração) que caracteriza a parte mais perigosa de um keylogger real.
 
-> **Sobre as credenciais:** o e-mail e a senha aqui são **valores fictícios**, criados só pra ilustrar como o envio funcionaria. Não existe conta real nem senha real por trás disso, nada foi exposto em nenhum momento. Estão como placeholder de propósito, justamente porque credencial de verdade nunca deve ir parar em código, muito menos num repositório público. Segurança começa por esse cuidado.
+> **Sobre as credenciais:** o e-mail e a senha do código são marcadores fictícios. Credencial de verdade nunca deve ir para o código, muito menos em repositório público. Segurança começa por esse cuidado.
 
 ![Funcionamento por e-mail](IMAGES/04-keylogger-email.png)
 
@@ -239,6 +255,8 @@ Estudar como o ataque funciona só vale a pena se vira defesa. As boas práticas
 
 Segurança também depende do comportamento da gente. Entender o outro lado é o que ajuda a não cair.
 
----
+## Sobre o projeto
 
-> Repositório de estudo, sem fins comerciais. Feito durante o curso de segurança da DIO.
+Feito em novembro de 2025, no curso de segurança da DIO. Repositório de estudo, sem fins comerciais.
+
+Em 2026 reorganizei o repositório, revisando os dados de exemplo e a documentação, com IA como ferramenta de apoio nessa revisão.
